@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "505358507051",
+    "project_id": "turf-zone-77a29",
+    "storage_bucket": "turf-zone-77a29.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:505358507051:android:326d0cf5204dbe2b809e6e",
+        "android_client_info": {
+          "package_name": "com.turf.zone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfwamur49uauhE8ZGXnDoEeZIZGIUudr8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

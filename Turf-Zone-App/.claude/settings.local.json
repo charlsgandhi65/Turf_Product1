@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter analyze *)",
+      "Bash(flutter pub *)",
+      "Bash(dart run *)",
+      "Bash(Get-ChildItem -Path \"E:\\\\Turf Zone\\\\1.4.0\\\\turfzone\" -Recurse -File -Name)",
+      "Bash(Select-Object -First 50)",
+      "PowerShell(Get-ChildItem -Path \"E:\\\\Turf Zone\\\\1.4.0\\\\turfzone\\\\lib\" -Directory | ForEach-Object { Write-Output \"Directory: $\\($_.Name\\)\" })",
+      "PowerShell(Get-ChildItem -Path \"E:\\\\Turf Zone\\\\1.4.0\\\\turfzone\\\\lib\\\\widgets\" -File -Recurse | ForEach-Object { $_.FullName })",
+      "PowerShell(Get-ChildItem -Path \"E:\\\\Turf Zone\\\\1.4.0\\\\turfzone\\\\assets\" -Force | ForEach-Object { $_.FullName })",
+      "Bash(Find \"E:\\\\Turf Zone\\\\1.5.0\\\\turfzone\" -name \"*.xml\" -o -name \"*.plist\" -o -name \"*.gradle\")",
+      "Bash(Find \"E:\\\\Turf Zone\\\\1.5.0\\\\turfzone\" -name \"*.json\")",
+      "Bash(dir /s /b)",
+      "PowerShell(keytool -list -v -keystore \"$env:USERPROFILE\\\\.android\\\\debug.keystore\" -alias androiddebugkey -storepass android -keypass android)",
+      "PowerShell(ls \"C:\\\\Program Files\\\\\")",
+      "PowerShell(ls \"C:\\\\Program Files\\\\Android\\\\\"; ls \"C:\\\\Program Files\\\\Oracle\\\\\")",
+      "PowerShell(Test-Path *)",
+      "PowerShell(& \"C:\\\\Program Files\\\\Android\\\\Android Studio3\\\\jbr\\\\bin\\\\keytool.exe\" -list -v -keystore \"$env:USERPROFILE\\\\.android\\\\debug.keystore\" -alias androiddebugkey -storepass android -keypass android)",
+      "PowerShell(dart pub *)",
+      "PowerShell(& \"C:\\\\Users\\\\Dell\\\\AppData\\\\Local\\\\Pub\\\\Cache\\\\bin\\\\flutterfire.bat\" configure --project=turf-zone-77a29)",
+      "PowerShell(& \"C:\\\\Users\\\\Dell\\\\AppData\\\\Local\\\\Pub\\\\Cache\\\\bin\\\\flutterfire.bat\" configure --project=turf-zone-77a29 --platforms=android --android-package-name=com.turf.zone --yes 2>&1)"
+    ]
+  }
+}
