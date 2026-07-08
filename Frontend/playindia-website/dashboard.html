@@ -151,7 +151,7 @@
                         <div class="stat-header">
                             <div>
                                 <div class="stat-label">Total Payouts</div>
-                                <div class="stat-value">₹2,37,000</div>
+                                <div class="stat-value" id="totalPayouts">₹--</div>
                                 <div class="stat-change positive">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -176,7 +176,7 @@
                         <div class="stat-header">
                             <div>
                                 <div class="stat-label">Active Operators</div>
-                                <div class="stat-value">24</div>
+                                <div class="stat-value" id="activeOperators">--</div>
                                 <div class="stat-change positive">
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -281,7 +281,7 @@
         // Fetch dashboard stats
         async function loadDashboardStats() {
             try {
-                const response = await fetch('http://localhost:5000/dashboard-stats');
+                const response = await fetch('/dashboard-stats');
                 const data = await response.json();
                 
                 // Format as Indian currency
@@ -301,10 +301,20 @@
                 if (data.platform_earnings !== undefined) {
                     document.getElementById('platformEarnings').textContent = formatCurrency(data.platform_earnings);
                 }
+
+                if (data.total_payouts !== undefined) {
+                    document.getElementById('totalPayouts').textContent = formatCurrency(data.total_payouts);
+                }
+
+                if (data.active_operators !== undefined) {
+                    document.getElementById('activeOperators').textContent = data.active_operators;
+                }
             } catch (error) {
                 console.error('Error loading dashboard stats:', error);
                 document.getElementById('totalRevenue').textContent = '₹0';
                 document.getElementById('platformEarnings').textContent = '₹0';
+                document.getElementById('totalPayouts').textContent = '₹0';
+                document.getElementById('activeOperators').textContent = '0';
             }
         }
         

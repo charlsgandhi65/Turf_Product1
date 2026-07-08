@@ -130,19 +130,19 @@
             
             <div class="login-box">
                 <div class="error-message" id="errorMessage">
-                    Invalid username or password. Please try again.
+                    Invalid email or password. Please try again.
                 </div>
                 <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
                     <div class="form-group">
-                        <label class="form-label" for="username">Phone / Email</label>
+                        <label class="form-label" for="email">Email</label>
                         <input 
-                            type="text" 
-                            id="username" 
-                            name="username" 
+                            type="email" 
+                            id="email" 
+                            name="email" 
                             class="form-input" 
-                            placeholder="Enter phone or email"
+                            placeholder="admin@playindia.com"
                             required
-                            autocomplete="username"
+                            autocomplete="email"
                         />
                     </div>
                     
@@ -221,7 +221,7 @@
         async function handleLogin(event) {
             event.preventDefault();
             
-            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             const errorMessage = document.getElementById('errorMessage');
             const loginButton = document.querySelector('.login-button');
@@ -230,8 +230,8 @@
             errorMessage.classList.remove('show');
             
             // Basic validation
-            if (!username || !password) {
-                showError('Please enter username and password.');
+            if (!email || !password) {
+                showError('Please enter email and password.');
                 return;
             }
             
@@ -241,14 +241,14 @@
             
             try {
                 // Call the admin-login API
-                const result = await adminLogin(username, password);
+                const result = await adminLogin(email, password);
                 
                 if (result.success) {
                     // Redirect to dashboard
                     window.location.href = 'dashboard.html';
                 } else {
                     // Show error message
-                    showError(result.error || 'Invalid username or password');
+                    showError(result.error || 'Invalid email or password');
                     document.getElementById('password').value = '';
                 }
             } catch (error) {

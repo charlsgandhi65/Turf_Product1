@@ -4,8 +4,20 @@
  */
 
 // API Configuration
+const getAdminApiBaseUrl = () => {
+    if (window.ADMIN_API_BASE_URL) {
+        return window.ADMIN_API_BASE_URL;
+    }
+
+    if (window.APP_CONFIG && window.APP_CONFIG.ADMIN_API_BASE_URL) {
+        return window.APP_CONFIG.ADMIN_API_BASE_URL;
+    }
+
+    return window.location.origin;
+};
+
 const API_CONFIG = {
-    BASE_URL: 'http://localhost:5000',
+    BASE_URL: getAdminApiBaseUrl(),
     ENDPOINTS: {
         REGISTER: '/register',
         LOGIN: '/login',
@@ -92,6 +104,7 @@ async function register(userData) {
  * This endpoint will insert into: user, admin_profile, admin_role_mapping tables
  * The role_id will be set to 0 (OPERATIONS_ADMIN) on the backend
  * @param {Object} adminData - Admin data
+ * @param {string} adminData.role - Role (superadmin, operational_admin)
  * @param {string} adminData.email - Email address (required)
  * @param {string} adminData.phone - Phone number (required)
  * @param {string} adminData.password - Password (required, min 8 chars)
@@ -128,19 +141,19 @@ async function createAdmin(adminData) {
 }
 
 /**
- * Login Operations Admin
- * @param {string} admin_username - Admin username
+ * Login Super Admin
+ * @param {string} email - Admin email
  * @param {string} password - Password
  * @returns {Promise<Object>} Response with token and user data
  */
-async function adminLogin(admin_username, password) {
+async function adminLogin(email, password) {
     try {
         const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADMIN_LOGIN}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ admin_username, password })
+            body: JSON.stringify({ email, password })
         });
 
         const data = await response.json();
@@ -156,7 +169,7 @@ async function adminLogin(admin_username, password) {
         
         SessionManager.setUser({
             user_id: data.user_id,
-            admin_username: data.admin_username || data.phone || data.email,
+            admin_username: data.admin_username || data.email,
             phone: data.phone,
             email: data.email,
             user_type: data.user_type,
@@ -165,7 +178,7 @@ async function adminLogin(admin_username, password) {
         
         // Compatibility with existing sessionStorage usage
         sessionStorage.setItem('isLoggedIn', 'true');
-        sessionStorage.setItem('adminUsername', data.admin_username || data.phone || data.email);
+        sessionStorage.setItem('adminUsername', data.admin_username || data.email);
         
         // Store adminData for profile page
         sessionStorage.setItem('adminData', JSON.stringify({

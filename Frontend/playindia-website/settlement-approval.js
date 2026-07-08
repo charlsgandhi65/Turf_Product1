@@ -3,8 +3,8 @@ let settlementsData = {
     all: []
 };
 
-// API Base URL - use localhost:5000 for the Flask backend
-const API_BASE_URL = 'http://localhost:5000';
+// API Base URL - use localhost:5002 for the super-admin Flask backend
+const API_BASE_URL = 'http://localhost:5002';
 
 // Fetch settlements from API
 async function fetchSettlements() {
